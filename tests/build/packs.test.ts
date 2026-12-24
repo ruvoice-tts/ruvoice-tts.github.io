@@ -26,9 +26,9 @@ test('у каждого пака заголовок и ссылка скачив
   }
 });
 
-test('девять вопросов, в ответе про ошибку — группа в Telegram', () => {
+test('одиннадцать вопросов, в ответе про ошибку — группа в Telegram', () => {
   const faq = page('/').querySelector('#faq')!;
-  expect(faq.querySelectorAll('h3').length).toBe(9);
+  expect(faq.querySelectorAll('h3').length).toBe(11);
   expect(faq.querySelector('a[href="https://t.me/ruVoiceTTS"]')).not.toBeNull();
 });
 
