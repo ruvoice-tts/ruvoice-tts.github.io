@@ -1,0 +1,44 @@
+---
+import book from '../assets/screens/book.png';
+import word from '../assets/screens/word.png';
+import PhoneFrame from './PhoneFrame.astro';
+
+const rows: Array<[string, string]> = [
+  ['fb2, epub, mobi, docx, txt и другие', 'Можно прямо из zip. PDF открывается на Android 15 и новее, на Android 12-14 не на каждом телефоне. Книги с защитой DRM не открываются.'],
+  ['Видно, что читается', 'Предложение подсвечено, страницы листаются вслед за голосом.'],
+  ['Слово можно поправить на месте', 'Задержите на нём палец и выберите ударение: только здесь, в этой книге или во всех.'],
+  ['Экран можно погасить', 'Чтение управляется из шторки и кнопками на наушниках.'],
+  ['Таймер сна', 'Остановит чтение через заданное время или в конце главы, а потом поможет вернуться к месту, где вы уснули.'],
+  ['Запись в аудиофайл', 'Глава или вся книга в m4a, с оглавлением.'],
+  ['Голос можно взять и чужой', 'Читать может любой синтезатор с телефона. Числа, сокращения и ударения для него готовит RuVoice.'],
+];
+---
+<section class="wrap sec player" id="player" aria-labelledby="player-title">
+  <p class="eyebrow">Плеер книг</p>
+  <h2 class="sec-title" id="player-title">Книгу откроет <em>сам</em> RuVoice</h2>
+  <p class="intro">Отдельная читалка не обязательна. Вместе с RuVoice на телефоне появляется значок «RuVoice Книги»: откройте в нём файл и нажмите «Читать».</p>
+  <div class="cols">
+    <div class="phones">
+      <PhoneFrame src={book} alt="Страница книги «Алые паруса» в плеере: подсвечено предложение, которое сейчас звучит, внизу кнопки «Назад», «Пауза» и «Вперёд»" />
+      <PhoneFrame src={word} alt="Окно «Как читать»: у слова «Лисса» выбирается ударная гласная и где она действует: только здесь, в этой книге или во всех" />
+    </div>
+    <ul class="rows">{rows.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}</ul>
+  </div>
+</section>
+
+<style>
+  .cols { display: grid; gap: 40px 64px; grid-template-columns: minmax(0, 1fr); align-items: center; justify-items: center; margin-top: 16px; }
+  .phones { display: flex; gap: 16px; align-items: flex-start; justify-content: center; width: 100%; }
+  .phones :global(.phone) { width: min(260px, calc(50% - 8px)); padding: 7px; border-radius: 32px; }
+  .phones :global(.phone img) { border-radius: 26px; }
+  .phones :global(.phone:last-child) { margin-top: 48px; }
+  .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; min-width: 0; }
+  @media (min-width: 640px) { .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; } }
+  @media (min-width: 1040px) {
+    .cols { grid-template-columns: auto minmax(0, 1fr); justify-items: stretch; }
+    .phones { width: 536px; }
+    .rows { grid-template-columns: minmax(0, 1fr); }
+  }
+  h3 { margin: 0 0 4px; font-size: 1.1875rem; line-height: 1.25; }
+  .rows p { margin: 0; color: var(--ink-2); max-width: 34em; }
+</style>
